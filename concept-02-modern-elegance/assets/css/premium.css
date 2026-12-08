@@ -1,0 +1,76 @@
+/* Win Clean Property Management: premium identity kit (round 4, December 2026).
+   The client's original logo, kept and refined: same symbol, improved proportions, cleaner typography. Descriptor: Property Management (official name Win Clean Property Management, 8 December 2026).
+   Three treatments, one per creative direction. Fonts are loaded separately (../identity/fonts/<family>/fonts.css). */
+
+:root {
+  --wm-navy: #062B58;        /* dark navy blue "Trust", from the team Figma brand palette */
+  --wm-midnight: #061A40;    /* deepest navy, for large dark areas */
+  --wm-ink: #0E1F3D;         /* text on white */
+  --wm-slate: #5B6678;       /* secondary text */
+  --wm-grey: #8A94A3;        /* grey */
+  --wm-silver: #BCC4CF;      /* silver grey */
+  --wm-line: #DFE3E9;        /* hairlines */
+  --wm-mist: #F5F7FA;        /* light grey background */
+  --wm-white: #FFFFFF;
+  --wm-sky: #008FD3;         /* logo colour only */
+  --wm-green: #75BE20;       /* logo colour only */
+}
+
+/* ---------- Logo component ----------
+   <a class="wm-logo wm-logo--p1" href="...">
+     <span class="wm-logo__mark"><svg viewBox="0 0 82.86 100" aria-hidden="true">
+       <path class="wm-drop" d="..."/><path class="wm-leafl" d="..."/><path class="wm-leafr" d="..."/></svg></span>
+     <span class="wm-logo__rule"></span>
+     <span class="wm-logo__text"><span class="wm-logo__name"><b>WIN</b><i>Clean</i></span>
+       <span class="wm-logo__desc">Property Management</span></span>
+   </a>
+   Size it with font-size on .wm-logo. Treatments: --p1 Corporate Premium, --p2 Modern Elegance, --p3 Premium Signature.
+   Modifiers: --rev (on navy), --white (all white), --mono (all navy), --stacked, --nodesc, --markonly. */
+.wm-logo {
+  --wm-c-drop: var(--wm-sky); --wm-c-leafl: var(--wm-navy); --wm-c-leafr: var(--wm-green);
+  --wm-c-win: var(--wm-navy); --wm-c-clean: var(--wm-sky); --wm-c-desc: var(--wm-navy); --wm-c-rule: var(--wm-navy);
+  display: inline-flex; align-items: center; gap: .44em; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 32px; line-height: 1; text-decoration: none; color: var(--wm-c-win); white-space: nowrap; vertical-align: middle;
+}
+.wm-logo__mark { display: inline-flex; flex: none; height: 2.04em; }
+.wm-logo__mark svg { height: 100%; width: auto; display: block; overflow: visible; }
+.wm-logo .wm-drop { fill: var(--wm-c-drop); } .wm-logo .wm-leafl { fill: var(--wm-c-leafl); } .wm-logo .wm-leafr { fill: var(--wm-c-leafr); }
+.wm-logo__rule { flex: none; width: .04em; min-width: 1px; align-self: stretch; margin: .14em 0; background: var(--wm-c-rule); }
+.wm-logo__text { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .3em; }
+.wm-logo__name { display: inline-flex; gap: .17em; font-size: 1em; letter-spacing: -.02em; }
+.wm-logo__name b { font-weight: 800; color: var(--wm-c-win); }
+.wm-logo__name i { font-style: normal; font-weight: 700; color: var(--wm-c-clean); }
+.wm-logo__desc { font-size: .262em; font-weight: 600; letter-spacing: .314em; margin-right: -.314em; text-transform: uppercase; color: var(--wm-c-desc); }
+
+.wm-logo--nodesc .wm-logo__desc, .wm-logo--nodesc .wm-logo__rule { display: none; }
+.wm-logo--nodesc .wm-logo__mark { height: 1.5em; }
+.wm-logo--markonly .wm-logo__text, .wm-logo--markonly .wm-logo__rule { display: none; }
+.wm-logo--stacked { flex-direction: column; gap: .5em; }
+.wm-logo--stacked .wm-logo__rule { display: none; }
+.wm-logo--stacked .wm-logo__text { align-items: center; }
+.wm-logo--stacked .wm-logo__mark { height: 2.8em; }
+
+/* P1 · Corporate Premium: the original colours, strong grotesque capitals and lower case, navy rule (defaults above) */
+.wm-logo--p1 { }
+
+/* P2 · Modern Elegance: the original colours on the symbol, a lighter single-colour name, no rule, grey descriptor */
+.wm-logo--p2 { --wm-c-clean: var(--wm-navy); --wm-c-desc: var(--wm-slate); font-family: 'Manrope', 'Helvetica Neue', Arial, sans-serif; gap: .5em; }
+.wm-logo--p2 .wm-logo__rule { display: none; }
+.wm-logo--p2 .wm-logo__name { letter-spacing: -.01em; gap: .2em; font-size: .98em; }
+.wm-logo--p2 .wm-logo__name b { font-weight: 700; } .wm-logo--p2 .wm-logo__name i { font-weight: 400; }
+.wm-logo--p2 .wm-logo__desc { font-size: .25em; font-weight: 500; letter-spacing: .371em; margin-right: -.371em; }
+
+/* P3 · Premium Signature: navy and silver grey, spaced capitals, fine rule */
+.wm-logo--p3 { --wm-c-drop: var(--wm-navy); --wm-c-leafl: var(--wm-navy); --wm-c-leafr: #A9B2BF; --wm-c-clean: var(--wm-navy); --wm-c-desc: #7C8798; --wm-c-rule: var(--wm-silver);
+  font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; gap: .56em; }
+.wm-logo--p3 .wm-logo__rule { width: .03em; margin: .06em 0; }
+.wm-logo--p3 .wm-logo__name { text-transform: uppercase; letter-spacing: .16em; gap: .44em; font-size: .8em; margin-right: -.16em; }
+.wm-logo--p3 .wm-logo__name b { font-weight: 600; } .wm-logo--p3 .wm-logo__name i { font-weight: 400; }
+.wm-logo--p3 .wm-logo__desc { font-size: .27em; font-weight: 500; letter-spacing: .443em; margin-right: -.443em; }
+
+/* ---------- Colour modifiers ---------- */
+.wm-logo.wm-logo--mono { --wm-c-drop: var(--wm-navy); --wm-c-leafl: var(--wm-navy); --wm-c-leafr: var(--wm-navy); --wm-c-win: var(--wm-navy); --wm-c-clean: var(--wm-navy); --wm-c-desc: var(--wm-navy); --wm-c-rule: var(--wm-navy); }
+.wm-logo.wm-logo--rev { --wm-c-leafl: #FFFFFF; --wm-c-win: #FFFFFF; --wm-c-desc: #FFFFFF; --wm-c-rule: rgba(255,255,255,.5); }
+.wm-logo--p2.wm-logo--rev { --wm-c-clean: #FFFFFF; --wm-c-desc: rgba(255,255,255,.78); }
+.wm-logo--p3.wm-logo--rev { --wm-c-drop: #FFFFFF; --wm-c-leafl: #FFFFFF; --wm-c-leafr: #A9B2BF; --wm-c-clean: #FFFFFF; --wm-c-desc: #BCC4CF; --wm-c-rule: rgba(188,196,207,.6); }
+.wm-logo.wm-logo--white { --wm-c-drop: #FFFFFF; --wm-c-leafl: #FFFFFF; --wm-c-leafr: #FFFFFF; --wm-c-win: #FFFFFF; --wm-c-clean: #FFFFFF; --wm-c-desc: #FFFFFF; --wm-c-rule: rgba(255,255,255,.5); }

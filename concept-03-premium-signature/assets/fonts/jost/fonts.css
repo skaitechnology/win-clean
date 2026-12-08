@@ -1,0 +1,8 @@
+/* Self-hosted font (SIL Open Font License) */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('jost-normal-300-700.woff2') format('woff2');
+}

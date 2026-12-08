@@ -1,0 +1,8 @@
+/* Self-hosted font (SIL Open Font License) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('inter-normal-300-800.woff2') format('woff2');
+}

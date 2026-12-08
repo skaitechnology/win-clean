@@ -1,0 +1,9 @@
+/* Self-hosted font (SIL Open Font License) */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('archivo-normal-400-800.woff2') format('woff2');
+}
